@@ -165,11 +165,11 @@ h2{font-size:min(11.35cqw,24cqh)}
 }
 @media screen and (prefers-reduced-motion:reduce){.line [data-note],.line [data-note].lit{transition:none;transform:none}}
 @media print{
-  @page{size:320mm 180mm;margin:0}
+  @page{size:1280px 720px;margin:0}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   html,body{margin:0;padding:0}
-  .shell,#presentation{display:block;min-height:0;max-width:none;width:320mm;height:180mm;border-radius:0;overflow:visible}
-  .slide,.slide[hidden]{display:grid!important;break-after:page;page-break-after:always;height:180mm;width:320mm}
+  .shell,#presentation{display:block;min-height:0;max-width:none;width:1280px;height:auto;container-type:normal;border-radius:0;overflow:visible}
+  .slide,.slide[hidden]{display:grid!important;break-after:page;page-break-after:always;height:720px;width:1280px;container-type:size}
   .slide:last-child{break-after:auto;page-break-after:auto}
   .slide{overflow:hidden}
   .header,.controls,.music{display:none}
