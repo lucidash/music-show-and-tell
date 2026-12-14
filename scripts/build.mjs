@@ -45,7 +45,7 @@ for (const [file,pattern,n] of [
 }
 await rm(path('dist/'),{recursive:true,force:true});
 await mkdir(path('dist/'));
-for (const name of [...Object.keys(pages),...Object.keys(styles),'slides.js','speech.txt','.nojekyll','assets']) {
+for (const name of [...Object.keys(pages),...Object.keys(styles),'slides.js','script-cards.pdf','speech.txt','.nojekyll','assets']) {
   await cp(path(name),path('dist/'+name),{recursive:true});
 }
 console.log('Verified: 8 scenes, 5 audio controls, 8 bilingual sections, 8 cue cards, ' +

@@ -89,7 +89,10 @@ function toolbar(active) {
   return `<nav class="toolbar" aria-label="발표 자료">
     <a href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24">슬라이드</a>
     ${active === 'cards' ? `<a href="script.html">${icon('book')}발표 대본</a>` : `<a href="cards.html">${icon('cards')}큐 카드</a>`}
-    <button type="button" onclick="window.print()">${icon('print')}인쇄</button></nav>`;
+    ${active === 'cards'
+      ? `<button type="button" onclick="window.print()">${icon('print')}인쇄</button>`
+      : `<a class="pdf-file" href="script-cards.pdf" target="_blank" rel="noopener">링 카드 PDF</a>`}
+  </nav>`;
 }
 
 function thumbnail(s,d) {
@@ -103,7 +106,7 @@ function scriptSection(s,d) {
   return `<section class="script-section" id="script-${s.id}">
     <div class="script-side"><a href="index.html#slide-${s.id}" target="_blank" rel="noopener" aria-label="${s.id}번 슬라이드 보기">${thumbnail(s,d)}</a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">${num(s.id)}</span>${esc(s.title)}</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">${num(s.id)}</span>${esc(s.title)}</h2>
       <div class="speech" lang="en">${s.en.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
       <p class="meaning">${s.ko.map(esc).join(' ')}</p>
       <p class="action"><b>동작</b> ${esc(s.action)}</p>
@@ -118,6 +121,17 @@ export function script(d) {
   return `${head('Music: 영·한 발표 대본', 'handouts',d)}
 <body><main class="handouts">
   ${toolbar('script')}
+  <input class="print-mode" type="radio" id="ring-print" name="format" autocomplete="off" checked>
+  <input class="print-mode" type="radio" id="doc-print" name="format" autocomplete="off">
+  <section class="print-options" aria-label="대본 인쇄 형식">
+    <div class="formats">
+      <label for="ring-print">링 카드 2쪽</label>
+      <label for="doc-print">문서형 3쪽</label>
+      <button type="button" onclick="window.print()">${icon('print')}인쇄</button>
+    </div>
+    <p class="ring-help">A4 세로, 단면, 배율 100%로 인쇄하세요. 한 쪽에 4장씩 나와요.<br>점선을 따라 자른 뒤 왼쪽 위 원에 구멍을 뚫고 1~8번 순서로 링에 끼우세요.</p>
+    <p class="doc-help">A4 세로로 대본 2쪽과 예상 질문·어휘·연습 안내 1쪽을 인쇄해요.</p>
+  </section>
   <article class="sheet script-page">
     ${top('Music &nbsp; / &nbsp; Show &amp; Tell','음악을 즐기는 다섯 가지 방법', '영어 '+count+'단어, 동작 포함 약 2~3분. 남색 영어 문장만 말해요. 그림을 누르면 해당 슬라이드가 열려요.')}
     ${d.slides.slice(0,4).map(s=>scriptSection(s,d)).join('')}
@@ -158,7 +172,7 @@ export function cards(d) {
   return `${head('Music: 큐 카드와 한 장 요약표', 'handouts',d)}
 <body><main class="handouts">
   ${toolbar('cards')}
-  <header class="print-guide"><h1>발표 큐 카드</h1><p>A4 세로, 배율 100%, 머리글과 바닥글 끄기. 첫 두 쪽은 점선을 따라 자르고, 마지막 한 쪽은 통째로 사용하세요.</p></header>
+  <header class="print-guide"><h1>발표 큐 카드</h1><p>A4 세로, 배율 100%, 머리글과 바닥글 끄기. 앞 두 쪽은 점선을 따라 자르고 왼쪽 위 원에 구멍을 뚫어 링에 끼우세요. 마지막 쪽은 한 장 요약표예요.</p></header>
   ${[0,4].map(first=>`<section class="sheet card-page">${d.slides.slice(first,first+4).map(s=>card(s,d)).join('')}</section>`).join('')}
   <article class="sheet quick">
     ${top('Music &nbsp; / &nbsp; Show &amp; Tell','한 장으로 보는 발표 순서','한 줄씩 따라가며 첫마디를 떠올려요. 동작까지 붙여서 처음부터 끝까지 해 봐요.')}

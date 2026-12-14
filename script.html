@@ -13,13 +13,25 @@
   <nav class="toolbar" aria-label="발표 자료">
     <a href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24">슬라이드</a>
     <a href="cards.html"><svg class="ico cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><rect x="6" y="5" width="15" height="16" rx="2.5"/><path d="M2.5 17V4Q2.5 1.5 5 1.5h11M10 10h7m-7 5h5"/></svg>큐 카드</a>
-    <button type="button" onclick="window.print()"><svg class="ico print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M6 9V3h12v6m0 9h3V9H3v9h3m0-4h12v7H6Z"/></svg>인쇄</button></nav>
+    <a class="pdf-file" href="script-cards.pdf" target="_blank" rel="noopener">링 카드 PDF</a>
+  </nav>
+  <input class="print-mode" type="radio" id="ring-print" name="format" autocomplete="off" checked>
+  <input class="print-mode" type="radio" id="doc-print" name="format" autocomplete="off">
+  <section class="print-options" aria-label="대본 인쇄 형식">
+    <div class="formats">
+      <label for="ring-print">링 카드 2쪽</label>
+      <label for="doc-print">문서형 3쪽</label>
+      <button type="button" onclick="window.print()"><svg class="ico print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M6 9V3h12v6m0 9h3V9H3v9h3m0-4h12v7H6Z"/></svg>인쇄</button>
+    </div>
+    <p class="ring-help">A4 세로, 단면, 배율 100%로 인쇄하세요. 한 쪽에 4장씩 나와요.<br>점선을 따라 자른 뒤 왼쪽 위 원에 구멍을 뚫고 1~8번 순서로 링에 끼우세요.</p>
+    <p class="doc-help">A4 세로로 대본 2쪽과 예상 질문·어휘·연습 안내 1쪽을 인쇄해요.</p>
+  </section>
   <article class="sheet script-page">
     <header class="doc-title"><span lang="en">Music &nbsp; / &nbsp; Show &amp; Tell</span><h1>음악을 즐기는 다섯 가지 방법</h1><p>영어 150단어, 동작 포함 약 2~3분. 남색 영어 문장만 말해요. 그림을 누르면 해당 슬라이드가 열려요.</p></header>
     <section class="script-section" id="script-1">
     <div class="script-side"><a href="index.html#slide-1" target="_blank" rel="noopener" aria-label="1번 슬라이드 보기"><img class="thumb" src="assets/cover.jpg" alt="" width="1254" height="1254" fetchpriority="high"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">01</span>Music</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">01</span>Music</h2>
       <div class="speech" lang="en"><p>Hello, everyone!</p><p>What are different ways to enjoy music?</p><p>Let’s see what this girl and her kitten can do with just one song!</p></div>
       <p class="meaning">안녕하세요, 여러분! 음악을 즐기는 방법에는 어떤 것들이 있을까요? 이 소녀와 아기 고양이가 노래 한 곡으로 뭘 할 수 있는지 볼까요?</p>
       <p class="action"><b>동작</b> 친구들에게 손을 흔들어요. 소녀와 고양이를 가리키고, one song에서 손가락 하나를 펴요.</p>
@@ -27,7 +39,7 @@
   </section><section class="script-section" id="script-2">
     <div class="script-side"><a href="index.html#slide-2" target="_blank" rel="noopener" aria-label="2번 슬라이드 보기"><img class="thumb" src="assets/listen.jpg" alt="" width="1254" height="1254"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">02</span>Listen</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">02</span>Listen</h2>
       <div class="speech" lang="en"><p>The girl hears a song on the radio.</p><p>She closes her eyes and listens.</p><p>Do you know this tune?</p></div>
       <p class="meaning">소녀가 라디오에서 나오는 노래를 들어요. 눈을 감고 귀를 기울여요. 이 멜로디를 아나요?</p>
       <p class="action"><b>동작</b> 귀에 손을 대고 질문해요. Play the tune을 누르거나 ‘도도솔솔 라라솔’을 흥얼거려요. 잠깐 기다려요.</p>
@@ -35,7 +47,7 @@
   </section><section class="script-section" id="script-3">
     <div class="script-side"><a href="index.html#slide-3" target="_blank" rel="noopener" aria-label="3번 슬라이드 보기"><img class="thumb" src="assets/sing.jpg" alt="" width="1254" height="1254"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">03</span>Sing</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">03</span>Sing</h2>
       <div class="speech" lang="en"><p>She pretends her spoon is a microphone.</p><p>She sings, “Twinkle, twinkle, little star!”</p><p>Her kitten sings along. “Meow, meow, meow!”</p></div>
       <p class="meaning">소녀는 숟가락을 마이크 삼아 들어요. “반짝반짝 작은 별!” 하고 노래해요. 고양이도 따라 불러요. “야옹, 야옹, 야옹!”</p>
       <p class="action"><b>동작</b> 한 손을 마이크처럼 쥐고 한 소절만 불러요. 고양이 목소리로 작게 “Meow, meow, meow!” 해 봐요.</p>
@@ -43,7 +55,7 @@
   </section><section class="script-section" id="script-4">
     <div class="script-side"><a href="index.html#slide-4" target="_blank" rel="noopener" aria-label="4번 슬라이드 보기"><img class="thumb" src="assets/dance.jpg" alt="" width="1254" height="1254"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">04</span>Dance</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">04</span>Dance</h2>
       <div class="speech" lang="en"><p>Now the girl dances to the same song.</p><p>She sways from side to side.</p><p>Look at her kitten hop!</p></div>
       <p class="meaning">이번에는 소녀가 같은 노래에 맞춰 춤을 춰요. 몸을 좌우로 살랑살랑 흔들어요. 고양이가 폴짝 뛰는 것 좀 보세요!</p>
       <p class="action"><b>동작</b> 양팔을 벌리고 몸을 왼쪽, 오른쪽으로 살짝 흔들어요. hop에서 두 손가락으로 폴짝 뛰는 모습을 보여 줘요.</p>
@@ -56,7 +68,7 @@
     <section class="script-section" id="script-5">
     <div class="script-side"><a href="index.html#slide-5" target="_blank" rel="noopener" aria-label="5번 슬라이드 보기"><img class="thumb" src="assets/drum.jpg" alt="" width="1254" height="1254"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">05</span>Play</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">05</span>Play</h2>
       <div class="speech" lang="en"><p>The girl plays a drum.</p><p>Tap, tap, tap, tap!</p><p>She keeps a steady beat.</p><p>Can we do that without a drum?</p></div>
       <p class="meaning">소녀는 북을 쳐요. 톡, 톡, 톡, 톡! 일정한 박자에 맞춰 쳐요. 우리도 북 없이 이렇게 할 수 있을까요?</p>
       <p class="action"><b>동작</b> 북을 가리킨 다음, 무릎을 같은 간격으로 네 번 두드려요. 마지막 질문에서 두 손바닥을 펼쳐 보여 줘요.</p>
@@ -64,7 +76,7 @@
   </section><section class="script-section" id="script-6">
     <div class="script-side"><a href="index.html#slide-6" target="_blank" rel="noopener" aria-label="6번 슬라이드 보기"><img class="thumb" src="assets/clap.jpg" alt="" width="1254" height="1254"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">06</span>Clap with me!</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">06</span>Clap with me!</h2>
       <div class="speech" lang="en"><p>Yes! We can use our hands!</p><p>Clap with me!</p><p>One, two, three, four!</p><p>We just made music together!</p></div>
       <p class="meaning">네! 우리 손을 쓰면 돼요! 저와 함께 손뼉을 쳐요! 하나, 둘, 셋, 넷! 방금 우리가 함께 음악을 만들었어요!</p>
       <p class="action"><b>동작</b> 친구들이 준비할 때까지 기다려요. 하나씩 세며 함께 네 번 손뼉을 치고 활짝 웃어요.</p>
@@ -72,7 +84,7 @@
   </section><section class="script-section" id="script-7">
     <div class="script-side"><a href="index.html#slide-7" target="_blank" rel="noopener" aria-label="7번 슬라이드 보기"><div class="thumb group"><img class="" src="assets/listen.jpg" alt="" width="1254" height="1254"><img class="" src="assets/sing.jpg" alt="" width="1254" height="1254"><img class="" src="assets/dance.jpg" alt="" width="1254" height="1254"><img class="" src="assets/drum.jpg" alt="" width="1254" height="1254"><img class="" src="assets/clap.jpg" alt="" width="1254" height="1254"></div></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">07</span>One song, five ways</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">07</span>One song, five ways</h2>
       <div class="speech" lang="en"><p>That was just one song!</p><p>We can enjoy music by listening, singing, dancing, playing a drum, or clapping along.</p></div>
       <p class="meaning">지금까지 노래는 딱 한 곡이었어요! 음악을 듣고, 노래하고, 춤추고, 북을 치고, 손뼉을 치며 음악을 즐길 수 있어요.</p>
       <p class="action"><b>동작</b> 손가락 하나로 노래 한 곡을 나타내요. 그림을 왼쪽부터 짚으며 다섯 가지 방법을 말해요.</p>
@@ -80,7 +92,7 @@
   </section><section class="script-section" id="script-8">
     <div class="script-side"><a href="index.html#slide-8" target="_blank" rel="noopener" aria-label="8번 슬라이드 보기"><img class="thumb" src="assets/bye.jpg" alt="" width="1254" height="1254"></a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number">08</span>Thank you!</h2>
+      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">08</span>Thank you!</h2>
       <div class="speech" lang="en"><p>What’s your favorite way to enjoy music?</p><p>Thank you for listening!</p></div>
       <p class="meaning">여러분은 어떻게 음악을 즐기는 게 가장 좋나요? 제 발표를 들어 주셔서 감사합니다!</p>
       <p class="action"><b>동작</b> 친구들을 바라보며 질문해요. 대답을 잠깐 기다린 다음, 그림 속 소녀처럼 손을 흔들며 인사해요.</p>
