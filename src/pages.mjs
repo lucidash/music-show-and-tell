@@ -99,15 +99,28 @@ function thumbnail(s,d) {
   if(s.key==='recap') return `<div class="thumb group">${d.slides.slice(1,6).map(x=>picture(x)).join('')}</div>`;
   return picture(s,'','thumb');
 }
-function folio(text,n) {
-  return `<footer class="folio"><span lang="en">Music &nbsp; / &nbsp; Show &amp; Tell</span><span>${text} &nbsp; ${n} / 3</span></footer>`;
+function ringCover(d) {
+  return `<aside class="ring-cover" lang="en">
+    <span>Show &amp; Tell &nbsp; / &nbsp; V1</span>
+    <h2>Music</h2>
+    ${thumbnail(d.slides[0],d)}
+    <p>${esc(d.question)}</p>
+    <div>Name</div>
+  </aside>`;
+}
+function folio(text,n,total=3) {
+  return `<footer class="folio"><span lang="en">Music &nbsp; / &nbsp; Show &amp; Tell</span><span>${text} &nbsp; ${n} / ${total}</span></footer>`;
+}
+// Keep these phrases together on the printed cards without changing the spoken text.
+function cardText(text) {
+  return esc(text).replace(/(this girl and her kitten|just one song|a song|closes her eyes|her spoon|is a microphone|from side to side|playing a drum|or clapping along|one kitten)/g, '<span class="phrase">$1</span>');
 }
 function scriptSection(s,d) {
-  return `<section class="script-section" id="script-${s.id}">
+  return `<section class="script-section" id="script-${s.id}"${s.id%3 ? ' data-cut' : ''}>
     <div class="script-side"><a href="index.html#slide-${s.id}" target="_blank" rel="noopener" aria-label="${s.id}번 슬라이드 보기">${thumbnail(s,d)}</a></div>
     <div class="script-copy">
-      <h2 lang="en"><span class="number" data-edition=" / 08    Music V1">${num(s.id)}</span>${esc(s.title)}</h2>
-      <div class="speech" lang="en">${s.en.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+      <h2 lang="en"><span class="number" data-edition="Music  /  V1">${num(s.id)}</span>${esc(s.title)}</h2>
+      <div class="speech" lang="en">${s.en.map(t=>`<p>${cardText(t)}</p>`).join('')}</div>
       <p class="meaning">${s.ko.map(esc).join(' ')}</p>
       <p class="action"><b>동작</b> ${esc(s.action)}</p>
     </div>
@@ -125,23 +138,26 @@ export function script(d) {
   <input class="print-mode" type="radio" id="doc-print" name="format" autocomplete="off">
   <section class="print-options" aria-label="대본 인쇄 형식">
     <div class="formats">
-      <label for="ring-print">링 카드 2쪽</label>
+      <label for="ring-print">링 카드 3쪽</label>
       <label for="doc-print">문서형 3쪽</label>
       <button type="button" onclick="window.print()">${icon('print')}인쇄</button>
     </div>
-    <p class="ring-help">A4 세로, 단면, 배율 100%로 인쇄하세요. 한 쪽에 4장씩 나와요.<br>점선을 따라 자른 뒤 왼쪽 위 원에 구멍을 뚫고 1~8번 순서로 링에 끼우세요.</p>
+    <p class="ring-help">A4 가로 · 단면 · 실제 크기(100%)로 인쇄하세요. 슬라이드 한 장의 대본이 카드 한 장에 들어가요.<br>두 점선을 따라 자르면 99 × 210 mm 카드가 세 장씩 나와요. 마지막 칸의 표지를 맨 앞에 놓고 왼쪽 위 원을 뚫어 링에 끼우세요.</p>
     <p class="doc-help">A4 세로로 대본 2쪽과 예상 질문·어휘·연습 안내 1쪽을 인쇄해요.</p>
   </section>
-  <article class="sheet script-page">
-    ${top('Music &nbsp; / &nbsp; Show &amp; Tell','음악을 즐기는 다섯 가지 방법', '영어 '+count+'단어, 동작 포함 약 2~3분. 남색 영어 문장만 말해요. 그림을 누르면 해당 슬라이드가 열려요.')}
-    ${d.slides.slice(0,4).map(s=>scriptSection(s,d)).join('')}
-    ${folio('영·한 발표 대본',1)}
-  </article>
-  <article class="sheet script-page">
-    ${top('Music &nbsp; / &nbsp; Show &amp; Tell','친구들과 함께 박자 맞추기','5장에서 무릎을 톡톡 두드린 뒤, 6장에서 친구들과 같은 박자로 손뼉을 쳐 보세요.')}
-    ${d.slides.slice(4).map(s=>scriptSection(s,d)).join('')}
-    ${folio('영·한 발표 대본',2)}
-  </article>
+  <div class="script-sheets">
+    <article class="sheet script-page">
+      ${top('Music &nbsp; / &nbsp; Show &amp; Tell','음악을 즐기는 다섯 가지 방법', '영어 '+count+'단어, 동작 포함 약 2~3분. 남색 영어 문장만 말해요. 그림을 누르면 해당 슬라이드가 열려요.')}
+      ${d.slides.slice(0,4).map(s=>scriptSection(s,d)).join('')}
+      ${folio('영·한 발표 대본',1)}
+    </article>
+    <article class="sheet script-page">
+      ${top('Music &nbsp; / &nbsp; Show &amp; Tell','친구들과 함께 박자 맞추기','5장에서 무릎을 톡톡 두드린 뒤, 6장에서 친구들과 같은 박자로 손뼉을 쳐 보세요.')}
+      ${d.slides.slice(4).map(s=>scriptSection(s,d)).join('')}
+      ${folio('영·한 발표 대본',2)}
+    </article>
+    ${ringCover(d)}
+  </div>
   <article class="sheet practice">
     ${top('Music &nbsp; / &nbsp; Practice','발표 전 함께 연습해요','그림 속 이야기를 떠올리며 대답해요. 마지막 질문은 아이가 실제로 좋아하는 방법으로 바꿔 보세요.')}
     <h2>예상 질문과 답</h2>
@@ -160,11 +176,11 @@ export function script(d) {
 }
 
 function card(s,d) {
-  return `<article class="cue-card">
-    <div class="card-top" lang="en"><strong>${num(s.id)}</strong><span>Music &nbsp; / &nbsp; Show &amp; Tell</span></div>
+  return `<article class="cue-card"${s.id%3 ? ' data-cut' : ''}>
+    <div class="card-top" lang="en"><strong>${num(s.id)}</strong><span>Music &nbsp; / &nbsp; V1</span></div>
     ${thumbnail(s,d)}
     <h2 lang="en">${esc(s.title)}</h2>
-    <div class="prompts" lang="en">${s.cue.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+    <div class="prompts" lang="en">${s.cue.map(t=>`<p>${cardText(t)}</p>`).join('')}</div>
     <p class="direction">${esc(s.move)}</p>
   </article>`;
 }
@@ -172,14 +188,17 @@ export function cards(d) {
   return `${head('Music: 큐 카드와 한 장 요약표', 'handouts',d)}
 <body><main class="handouts">
   ${toolbar('cards')}
-  <header class="print-guide"><h1>발표 큐 카드</h1><p>A4 세로, 배율 100%, 머리글과 바닥글 끄기. 앞 두 쪽은 점선을 따라 자르고 왼쪽 위 원에 구멍을 뚫어 링에 끼우세요. 마지막 쪽은 한 장 요약표예요.</p></header>
-  ${[0,4].map(first=>`<section class="sheet card-page">${d.slides.slice(first,first+4).map(s=>card(s,d)).join('')}</section>`).join('')}
+  <header class="print-guide"><h1>발표 큐 카드</h1><p>1~3쪽은 A4 가로 · 단면 · 실제 크기(100%)로 인쇄하세요. 점선 두 곳을 잘라 왼쪽 위 원을 뚫으면 대본 카드와 같은 크기예요. 마지막 칸은 표지, 4쪽은 자르지 않고 쓰는 요약표예요.</p></header>
+  <section class="sheet card-page">
+    ${d.slides.map(s=>card(s,d)).join('')}
+    ${ringCover(d)}
+  </section>
   <article class="sheet quick">
     ${top('Music &nbsp; / &nbsp; Show &amp; Tell','한 장으로 보는 발표 순서','한 줄씩 따라가며 첫마디를 떠올려요. 동작까지 붙여서 처음부터 끝까지 해 봐요.')}
     <div class="essential" lang="en"><h2>${esc(d.question)}</h2><p>${esc(d.answer)}</p></div>
     <table><thead><tr><th>장면</th><th>첫마디</th><th>동작</th></tr></thead><tbody>${d.slides.map(s=>`<tr><th lang="en"><span class="number">${num(s.id)}</span>${esc(s.title)}</th><td lang="en">${esc(s.en[0])}</td><td>${esc(s.move)}</td></tr>`).join('')}</tbody></table>
     <section class="reminder"><h2>박자를 잊었다면</h2><p>5장에서 무릎을 네 번 두드리며 “Tap, tap, tap, tap!” 하고, 6장에서는 같은 빠르기로 “One, two, three, four!”를 말하며 손뼉을 쳐요.</p></section>
-    ${folio('큐 카드',3)}
+    ${folio('큐 카드',4,4)}
   </article>
 </main></body></html>`;
 }

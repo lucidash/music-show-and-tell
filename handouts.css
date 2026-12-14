@@ -111,12 +111,6 @@ td[lang=en],tbody th{font-size:17px}td{font-size:15px}
   dl{gap:2.5mm}dl div{padding:2mm 3mm}
   dt[lang=en]{font-size:11.5pt}dd{font-size:9.5pt}
   ol{font-size:10pt;line-height:1.45}li{margin-bottom:1.7mm}
-  .cue-card{padding:5mm 5mm 4.5mm}
-  .card-top{font-size:9pt}.card-top strong{font-size:16pt}
-  .cue-card .thumb{width:46mm;height:46mm;margin:3mm auto 1.5mm}
-  .cue-card h2{font-size:18pt;margin:2.2mm auto 3mm}
-  .prompts{font-size:15pt;line-height:1.42;margin:0 0 2mm;text-wrap:balance}
-  .direction{font-size:10pt;padding-top:2.5mm}
   .essential{padding:7mm 0}
   .essential h2{font-size:17pt}.essential p{font-size:14pt;margin-top:2mm}
   th,td{padding:4.2mm 2mm;font-size:10pt}
@@ -154,42 +148,67 @@ td[lang=en],tbody th{font-size:17px}td{font-size:15px}
   .formats label{flex:1;justify-content:center}
   .toolbar{gap:12px}
 }
+.ring-cover{display:none}
 @media print{
+  @page thirds{size:A4 landscape;margin:0}
   .print-options,.print-mode{display:none}
-  /* A4 minus 13 mm side margins = 184 mm. Same grid and punch centre for both sets. */
-  .card-page,#ring-print:checked ~ .script-page{
-    display:grid;width:184mm;height:271mm;
-    grid-template-columns:repeat(2,89.5mm);grid-template-rows:repeat(2,133mm);gap:5mm;
+  #ring-print:checked ~ .practice,
+  #ring-print:checked ~ .script-sheets :is(.doc-title,.folio){display:none}
+  /* Reflow the same eight sections in groups of three instead of four. */
+  #ring-print:checked ~ .script-sheets .script-page{display:contents}
+  .card-page,#ring-print:checked ~ .script-sheets{
+    page:thirds;display:grid;width:297mm;height:auto;margin:0;
+    grid-template-columns:repeat(3,99mm);grid-auto-rows:209mm;gap:0;
   }
-  .cue-card,#ring-print:checked ~ .script-page .script-section{
-    position:relative;margin:0;border:.25mm dashed #7e899b;border-radius:0;break-inside:avoid;
+  /* The paper edges form the outside of each card. Only two vertical cuts per sheet. */
+  .cue-card,.card-page .ring-cover,#ring-print:checked ~ .script-sheets :is(.script-section,.ring-cover){
+    position:relative;display:flex;flex-direction:column;align-items:stretch;
+    width:99mm;height:209mm;padding:18mm 7.5mm 9mm;break-inside:avoid;
+    border:0;border-radius:0;margin:0;gap:0;
   }
-  .cue-card::before,#ring-print:checked ~ .script-page .script-section::before{
-    content:"";position:absolute;box-sizing:border-box;top:6.75mm;left:6.75mm;
+  .card-page > *::before,#ring-print:checked ~ .script-sheets :is(.script-section,.ring-cover)::before{
+    content:"";position:absolute;box-sizing:border-box;top:7mm;left:7mm;
     width:6mm;height:6mm;border:.25mm solid #94a0ac;border-radius:50%;
   }
-  .card-top{padding-left:12mm}
-  #ring-print:checked ~ .practice,
-  #ring-print:checked ~ .script-page :is(.doc-title,.folio){display:none}
-  #ring-print:checked ~ .script-page + .script-page{break-after:auto;page-break-after:auto}
-  #ring-print:checked ~ .script-page .script-section{display:block;padding:5mm 5.5mm}
-  #ring-print:checked ~ .script-page .script-side{position:absolute;top:4mm;right:5mm;width:21mm}
-  #ring-print:checked ~ .script-page .script-copy{height:100%;display:flex;flex-direction:column}
-  #ring-print:checked ~ .script-page h2{
-    margin:0;padding:0 21.5mm 0 11.5mm;min-height:22mm;font-size:15pt;line-height:1.08;
+  .card-page [data-cut]::after,#ring-print:checked ~ .script-sheets [data-cut]::after{
+    content:"";position:absolute;top:5mm;bottom:4mm;right:0;border-right:.25mm dashed #8291a6;
   }
-  #ring-print:checked ~ .script-page .number{display:block;font-size:15pt;line-height:1.15;margin:0 0 1mm}
-  #ring-print:checked ~ .script-page .number::after{
-    content:attr(data-edition);font-size:9pt;color:var(--soft);font-weight:500;white-space:pre;
+  .card-top,#ring-print:checked ~ .script-sheets .number{
+    position:absolute;top:6mm;left:18mm;right:8mm;margin:0;
+    display:flex;align-items:baseline;justify-content:flex-start;width:auto;
+    font-size:19pt;line-height:1.1;letter-spacing:0;
   }
-  #ring-print:checked ~ .script-page .speech{
-    font-size:16pt;line-height:1.22;letter-spacing:0;margin:2.5mm 0 3.5mm;
+  .cue-card .phrase,#ring-print:checked ~ .script-sheets .phrase{white-space:nowrap}
+  .card-top strong,#ring-print:checked ~ .script-sheets .number{font-size:19pt;color:var(--red)}
+  .card-top span,#ring-print:checked ~ .script-sheets .number::after{
+    margin-left:auto;font-size:11pt;font-weight:500;color:var(--soft);white-space:pre;
   }
-  #ring-print:checked ~ .script-page .speech p{text-wrap:balance}
-  #ring-print:checked ~ .script-page .speech p+p{margin-top:2.2mm}
-  #ring-print:checked ~ .script-page .meaning{
-    margin-top:auto;border-top:.25mm solid #bcc6d2;padding-top:2.5mm;
+  #ring-print:checked ~ .script-sheets .number::after{content:attr(data-edition)}
+  #ring-print:checked ~ .script-sheets .script-side{width:44mm;margin:0 auto 2.5mm}
+  #ring-print:checked ~ .script-sheets .script-copy{display:flex;flex-direction:column;flex:1}
+  #ring-print:checked ~ .script-sheets h2{font-size:19pt;text-align:center;margin:0}
+  #ring-print:checked ~ .script-sheets .speech{
+    font-size:20.5pt;line-height:1.26;letter-spacing:0;margin:5mm 0 4mm;
   }
-  #ring-print:checked ~ .script-page :is(.meaning,.action){font-size:9.25pt;line-height:1.4}
-  #ring-print:checked ~ .script-page .action{margin-top:2mm}
+  #ring-print:checked ~ .script-sheets .speech p{text-wrap:balance}
+  #ring-print:checked ~ .script-sheets .speech p+p{margin-top:4mm}
+  #ring-print:checked ~ .script-sheets .meaning{
+    margin-top:auto;border-top:.3mm solid #bcc6d2;padding-top:3mm;
+  }
+  #ring-print:checked ~ .script-sheets :is(.meaning,.action){font-size:11pt;line-height:1.4}
+  #ring-print:checked ~ .script-sheets .action{margin-top:2.5mm}
+  .cue-card .thumb{width:68mm;height:68mm;margin:6mm auto 3mm}
+  .cue-card h2{font-size:21pt;margin:2mm auto 7mm;text-wrap:balance}
+  .prompts{font-size:20pt;line-height:1.28;margin:0 0 3mm;text-wrap:balance}
+  .prompts p+p{margin-top:5mm}
+  .direction{font-size:12pt;padding-top:4mm}
+  .ring-cover{text-align:center;color:var(--teal)}
+  .ring-cover span{margin-top:6mm;font-size:15pt}
+  .card-page .ring-cover h2,#ring-print:checked ~ .script-sheets .ring-cover h2{
+    font-size:37pt;line-height:1.1;margin:2mm 0 10mm;color:var(--ink);
+  }
+  .ring-cover .thumb{width:69mm;margin:0 auto}
+  .ring-cover p{margin:10mm auto 0;font-size:19pt;line-height:1.24;text-wrap:balance;color:var(--ink)}
+  .ring-cover div{display:flex;align-items:baseline;gap:4mm;margin: auto 3mm 7mm;font-size:13pt}
+  .ring-cover div::after{content:"";flex:1;border-bottom:.3mm solid #9aa7bb}
 }
