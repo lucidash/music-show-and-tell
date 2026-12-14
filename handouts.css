@@ -1,0 +1,126 @@
+@font-face{font-family:Fredoka;src:url("assets/fredoka-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url("assets/fredoka-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Fredoka;src:url("assets/fredoka-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#162e5e;--text:#26364b;--soft:#505e73;--teal:#006c70;--red:#c53c2c;--hr:#d8dde4;--book:"Fredoka","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:#f5f4ee;font:16px/1.55 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+[lang=en]{font-family:var(--book);font-weight:500}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{color:var(--ink);line-height:1.25}
+a{color:inherit;text-decoration:none}
+.handouts{max-width:940px;margin:auto;padding:0 24px 42px}
+.toolbar,.toolbar a,.toolbar button{display:flex;align-items:center}
+.toolbar{color:var(--ink);gap:28px;padding:21px 4px;font-size:15px;font-weight:650}
+.toolbar a,.toolbar button{gap:8px}
+.toolbar button{margin-left:auto;font:inherit;border-radius:10px;border:0;background:var(--ink);color:white;padding:10px 20px;cursor:pointer}
+.toolbar button:hover{background:var(--teal)}.toolbar a:hover{color:var(--teal)}
+.ico{height:1.3em;width:1.3em}
+.sheet{margin:0 0 30px;padding:44px 48px 32px;background:white;border-radius:20px;box-shadow:0 4px 18px #15265306}
+.doc-title{padding:0 0 23px;border-bottom:2px solid var(--ink)}
+.doc-title span{display:block;color:var(--teal);font-size:17px;font-weight:600}
+.doc-title h1,.print-guide h1{font-size:32px;letter-spacing:-.04em;margin:10px 0}
+.doc-title p,.print-guide p{color:var(--soft);font-size:15px}
+.script-section{display:grid;grid-template-columns:18% 1fr;gap:4%;border-bottom:1px solid var(--hr);padding:32px 0;break-inside:avoid}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10%;object-fit:contain}
+.thumb.group{display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;overflow:hidden;background:#fff5e1}
+.thumb.group img:nth-child(-n+3){width:33.33%}
+.thumb.group img:nth-child(n+4){width:43%}
+.thumb.group img{width:100%;height:auto}
+.script-side a{display:block}
+.script-side a:hover .thumb{outline:3px solid #facb56}
+.script-copy h2{font-size:22px;font-weight:600;color:var(--teal);margin-bottom:11px}
+.number{color:var(--red);display:inline-block;margin-right:.52em;font-weight:600}
+.speech{font-size:22px;line-height:1.35;letter-spacing:.003em;color:var(--ink)}
+.speech p{ text-wrap:pretty }
+.speech p+p{margin-top:3px}
+.meaning,.action{color:var(--soft);font-size:15px;line-height:1.55}
+.meaning{margin-top:14px}
+.action{margin-top:8px;color:#43526b}
+.action b{color:var(--red);margin-right:.35em}
+.folio{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:13px;padding-top:22px}
+.folio [lang=en]{font-weight:600}
+.practice h2,.quick .reminder h2{font-size:21px;margin:26px 0 12px;color:var(--teal)}
+.qa{padding:11px 0 10px;border-bottom:1px solid var(--hr);break-inside:avoid}
+.qa h3,.qa p[lang=en]{font-size:19px;line-height:1.4}
+.qa h3{font-weight:600}.qa h3 span{color:var(--red);margin-right:4px}
+.qa .meaning{margin-top:4px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+dl div{background:#fff6e3;border-radius:8px;padding:10px 14px}
+dt[lang=en]{color:var(--ink);font-weight:600;font-size:19px}
+dd{font-size:14px}
+ol{margin:0;padding-left:1.3em}
+li{margin-bottom:8px}li::marker{color:var(--red);font-weight:700}
+.print-guide{margin:15px auto 25px}
+.card-page{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.cue-card{display:flex;flex-direction:column;align-items:center;border:1.4px dashed #99a3b4;background:white;border-radius:12px;padding:22px 25px;break-inside:avoid}
+.card-top{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft)}
+.card-top strong{font-size:24px;color:var(--red);font-weight:600;line-height:1}
+.cue-card .thumb{width:43%;margin:5px 0}
+.cue-card h2{font-weight:600;font-size:27px;line-height:1.2;margin:7px auto 10px;color:var(--teal);text-align:center}
+.prompts{text-align:center;color:var(--ink);font-size:19px;line-height:1.45;margin:0 0 20px}
+.direction{padding-top:12px;border-top:1px solid var(--hr);color:var(--soft);font-size:14px;text-align:center;margin-top:auto;width:100%}
+.quick{margin-top:24px}
+.essential{padding:26px 0}
+.essential h2{font-size:26px;font-weight:600}
+.essential p{text-wrap:balance;margin-top:7px;color:var(--teal);font-size:21px;line-height:1.36}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;line-height:1.4}
+th,td{padding:14px 10px;border-bottom:1px solid var(--hr)}
+thead th{font-size:14px;background:#fff6e3}
+th:first-child{width:27%}th:last-child{width:31%}
+tbody th[lang=en]{color:var(--ink);font-weight:600}
+td[lang=en],tbody th{font-size:17px}td{font-size:15px}
+.reminder{margin:16px 0}
+@media screen and (max-width:700px) {
+  .handouts{padding:0 12px 20px}.toolbar{gap:18px;padding:16px 5px;font-size:13px}.toolbar button{padding:9px 13px}
+  .sheet{padding:24px 19px;border-radius:14px}
+  .doc-title h1,.print-guide h1{font-size:24px}.doc-title p,.print-guide p{font-size:14px}
+  .script-section{position:relative;display:block;padding:24px 0}
+  .script-side{width:59px;position:absolute}
+  .script-copy h2{display:flex;align-items:center;margin-left:72px;min-height:59px;font-size:20px}
+  .meaning,.action{font-size:14px}.speech{font-size:20px}
+  .qa h3,.qa p[lang=en]{font-size:17px}
+  dl{grid-template-columns:1fr 1fr}dt[lang=en]{font-size:17px}
+  .card-page{grid-template-columns:1fr;padding:0}.cue-card{min-height:350px}.cue-card .thumb{max-width:165px}
+  .quick{padding:24px 13px}.essential h2{font-size:22px}.essential p{font-size:18px}
+  th,td{padding:12px 4px;font-size:12px}
+  tbody th,td[lang=en]{font-size:14px;overflow-wrap:anywhere}.number{display:block}
+  .reminder,ol{font-size:14px}
+}
+@media print{
+  @page{size:A4 portrait;margin:12mm 13mm}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html,body{background:white;margin:0;font-size:10pt}
+  .toolbar,.print-guide{display:none}
+  .handouts{margin:0;padding:0;max-width:none}
+  .sheet{margin:0;padding:0;box-shadow:none;border-radius:0;width:100%;height:271mm;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .script-page,.quick,.practice{display:flex;flex-direction:column}
+  .doc-title{padding-bottom:4mm}
+  .doc-title span{font-size:11pt}.doc-title h1{font-size:20pt;margin:2mm 0}
+  .doc-title p{font-size:9.5pt}
+  .script-section{padding:3.8mm 0;grid-template-columns:32mm 1fr;gap:5mm;align-items:center;flex:1 0 auto}
+  .script-copy h2{font-size:13pt;margin-bottom:1.6mm}
+  .speech{font-size:13.5pt;line-height:1.22}
+  .speech p+p{margin-top:.45mm}
+  .meaning,.action{font-size:9.5pt;line-height:1.38}
+  .meaning{margin-top:2.3mm}.action{margin-top:1.3mm}
+  .folio{padding-top:3.3mm;font-size:8.5pt;margin-top:auto}
+  .practice h2,.quick .reminder h2{font-size:14pt;margin:5mm 0 2.2mm}
+  .qa{padding:2mm 0}
+  .qa h3,.qa p[lang=en]{font-size:12pt;line-height:1.34}
+  .qa .meaning{margin-top:.9mm}
+  dl{gap:2.5mm}dl div{padding:2mm 3mm}
+  dt[lang=en]{font-size:11.5pt}dd{font-size:9.5pt}
+  ol{font-size:10pt;line-height:1.45}li{margin-bottom:1.7mm}
+  .card-page{grid-template-rows:1fr 1fr;gap:5mm}
+  .cue-card{padding:5mm 5mm 4.5mm;border:1px dashed #768497;border-radius:0}
+  .card-top{font-size:9pt}.card-top strong{font-size:16pt}
+  .cue-card .thumb{width:46mm;height:46mm;margin:3mm auto 1.5mm}
+  .cue-card h2{font-size:18pt;margin:2.2mm auto 3mm}
+  .prompts{font-size:15pt;line-height:1.42;margin:0 0 2mm;text-wrap:balance}
+  .direction{font-size:10pt;padding-top:2.5mm}
+  .essential{padding:7mm 0}
+  .essential h2{font-size:17pt}.essential p{font-size:14pt;margin-top:2mm}
+  th,td{padding:4.2mm 2mm;font-size:10pt}
+  thead th{font-size:10pt}td[lang=en],tbody th{font-size:11.5pt}
+  .reminder{margin:2mm auto 0}.reminder p{font-size:10.5pt}
+}

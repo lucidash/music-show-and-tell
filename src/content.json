@@ -1,0 +1,186 @@
+{
+  "theme": "Music",
+  "question": "What are different ways to enjoy music?",
+  "answer": "We can enjoy music by listening, singing, dancing, playing a drum, or clapping along.",
+  "slides": [
+    {
+      "id": 1,
+      "key": "cover",
+      "title": "Music",
+      "alt": "A girl and her kitten sit on a crescent moon with a little red radio.",
+      "en": [
+        "Hello, everyone!",
+        "What are different ways to enjoy music?",
+        "Let’s see what this girl and her kitten can do with just one song!"
+      ],
+      "ko": [
+        "안녕하세요, 여러분!",
+        "음악을 즐기는 방법에는 어떤 것들이 있을까요?",
+        "이 소녀와 아기 고양이가 노래 한 곡으로 뭘 할 수 있는지 볼까요?"
+      ],
+      "action": "친구들에게 손을 흔들어요. 소녀와 고양이를 가리키고, one song에서 손가락 하나를 펴요.",
+      "cue": ["Hello, everyone!", "Ways to enjoy music?", "One girl, one kitten, one song"],
+      "move": "손을 흔들고 손가락 하나를 펴요."
+    },
+    {
+      "id": 2,
+      "key": "listen",
+      "title": "Listen",
+      "line": "Do you know this tune?",
+      "play": "Play the tune",
+      "alt": "The girl cups her hand behind her ear. Her kitten snuggles up to the red radio.",
+      "en": [
+        "The girl hears a song on the radio.",
+        "She closes her eyes and listens.",
+        "Do you know this tune?"
+      ],
+      "ko": [
+        "소녀가 라디오에서 나오는 노래를 들어요.",
+        "눈을 감고 귀를 기울여요.",
+        "이 멜로디를 아나요?"
+      ],
+      "action": "귀에 손을 대고 질문해요. Play the tune을 누르거나 ‘도도솔솔 라라솔’을 흥얼거려요. 잠깐 기다려요.",
+      "cue": ["A song on the radio", "Close your eyes and listen", "Do you know this tune?"],
+      "move": "귀에 손을 대고 멜로디를 들려줘요."
+    },
+    {
+      "id": 3,
+      "key": "sing",
+      "title": "Sing",
+      "line": "Twinkle, twinkle, little star!",
+      "play": "Sing along",
+      "alt": "The girl sings into a wooden spoon as if it were a microphone. The kitten sings too.",
+      "en": [
+        "She pretends her spoon is a microphone.",
+        "She sings, “Twinkle, twinkle, little star!”",
+        "Her kitten sings along. “Meow, meow, meow!”"
+      ],
+      "ko": [
+        "소녀는 숟가락을 마이크 삼아 들어요.",
+        "“반짝반짝 작은 별!” 하고 노래해요.",
+        "고양이도 따라 불러요. “야옹, 야옹, 야옹!”"
+      ],
+      "action": "한 손을 마이크처럼 쥐고 한 소절만 불러요. 고양이 목소리로 작게 “Meow, meow, meow!” 해 봐요.",
+      "cue": ["A spoon for a microphone", "Twinkle, twinkle, little star!", "Meow, meow, meow!"],
+      "move": "마이크를 쥔 척하고 고양이 소리도 내요."
+    },
+    {
+      "id": 4,
+      "key": "dance",
+      "title": "Dance",
+      "line": "Sway from side to side",
+      "play": "Dance along",
+      "alt": "The girl dances with her arms stretched out. The kitten hops beside her.",
+      "en": [
+        "Now the girl dances to the same song.",
+        "She sways from side to side.",
+        "Look at her kitten hop!"
+      ],
+      "ko": [
+        "이번에는 소녀가 같은 노래에 맞춰 춤을 춰요.",
+        "몸을 좌우로 살랑살랑 흔들어요.",
+        "고양이가 폴짝 뛰는 것 좀 보세요!"
+      ],
+      "action": "양팔을 벌리고 몸을 왼쪽, 오른쪽으로 살짝 흔들어요. hop에서 두 손가락으로 폴짝 뛰는 모습을 보여 줘요.",
+      "cue": ["The same song", "Sway from side to side", "Look at her kitten hop!"],
+      "move": "몸을 좌우로 흔들고 손가락으로 폴짝!"
+    },
+    {
+      "id": 5,
+      "key": "drum",
+      "title": "Play",
+      "line": "A steady beat",
+      "play": "Hear the drum",
+      "alt": "The girl taps a red and yellow hand drum while her kitten watches.",
+      "en": [
+        "The girl plays a drum.",
+        "Tap, tap, tap, tap!",
+        "She keeps a steady beat.",
+        "Can we do that without a drum?"
+      ],
+      "ko": [
+        "소녀는 북을 쳐요.",
+        "톡, 톡, 톡, 톡!",
+        "일정한 박자에 맞춰 쳐요.",
+        "우리도 북 없이 이렇게 할 수 있을까요?"
+      ],
+      "action": "북을 가리킨 다음, 무릎을 같은 간격으로 네 번 두드려요. 마지막 질문에서 두 손바닥을 펼쳐 보여 줘요.",
+      "cue": ["Play a drum", "Tap, tap, tap, tap!", "A steady beat without a drum?"],
+      "move": "무릎을 일정하게 네 번 두드려요."
+    },
+    {
+      "id": 6,
+      "key": "clap",
+      "title": "Clap with me!",
+      "word": "Clap",
+      "line": "1 2 3 4",
+      "play": "Four beats",
+      "alt": "The girl claps her hands and the kitten puts its front paws together.",
+      "en": [
+        "Yes! We can use our hands!",
+        "Clap with me!",
+        "One, two, three, four!",
+        "We just made music together!"
+      ],
+      "ko": [
+        "네! 우리 손을 쓰면 돼요!",
+        "저와 함께 손뼉을 쳐요!",
+        "하나, 둘, 셋, 넷!",
+        "방금 우리가 함께 음악을 만들었어요!"
+      ],
+      "action": "친구들이 준비할 때까지 기다려요. 하나씩 세며 함께 네 번 손뼉을 치고 활짝 웃어요.",
+      "cue": ["Use our hands!", "One, two, three, four!", "We made music together!"],
+      "move": "친구들과 네 번 손뼉을 쳐요."
+    },
+    {
+      "id": 7,
+      "key": "recap",
+      "title": "One song, five ways",
+      "alt": "Five pictures show the girl and her kitten listening, singing, dancing, drumming and clapping.",
+      "en": [
+        "That was just one song!",
+        "We can enjoy music by listening, singing, dancing, playing a drum, or clapping along."
+      ],
+      "ko": [
+        "지금까지 노래는 딱 한 곡이었어요!",
+        "음악을 듣고, 노래하고, 춤추고, 북을 치고, 손뼉을 치며 음악을 즐길 수 있어요."
+      ],
+      "action": "손가락 하나로 노래 한 곡을 나타내요. 그림을 왼쪽부터 짚으며 다섯 가지 방법을 말해요.",
+      "cue": ["Just one song!", "Listen, sing, dance", "Play a drum, clap along"],
+      "move": "그림을 보며 다섯 가지를 천천히 말해요."
+    },
+    {
+      "id": 8,
+      "key": "bye",
+      "title": "Thank you!",
+      "line": "What’s your favorite way to enjoy music?",
+      "alt": "The girl and her kitten wave goodbye from a cloud under the stars.",
+      "en": [
+        "What’s your favorite way to enjoy music?",
+        "Thank you for listening!"
+      ],
+      "ko": [
+        "여러분은 어떻게 음악을 즐기는 게 가장 좋나요?",
+        "제 발표를 들어 주셔서 감사합니다!"
+      ],
+      "action": "친구들을 바라보며 질문해요. 대답을 잠깐 기다린 다음, 그림 속 소녀처럼 손을 흔들며 인사해요.",
+      "cue": ["Your favorite way?", "Thank you for listening!"],
+      "move": "친구들 대답을 듣고 손을 흔들어요."
+    }
+  ],
+  "vocabulary": [
+    ["tune", "멜로디, 가락"],
+    ["microphone", "마이크"],
+    ["sing along", "따라 부르다"],
+    ["sway", "살랑살랑 흔들다"],
+    ["hop", "폴짝 뛰다"],
+    ["steady beat", "일정하게 이어지는 박자"]
+  ],
+  "questions": [
+    ["What are different ways to enjoy music?", "We can listen, sing, dance, play a drum, or clap along.", "듣기, 노래하기, 춤추기, 북 치기, 손뼉 치기로 음악을 즐길 수 있어요."],
+    ["What song did the girl sing?", "She sang “Twinkle, Twinkle, Little Star.”", "‘반짝반짝 작은 별’을 불렀어요."],
+    ["Why did she use a spoon?", "She pretended it was a microphone.", "숟가락을 마이크처럼 썼어요."],
+    ["How can you keep a beat without a drum?", "I can clap my hands or tap my knees.", "손뼉을 치거나 무릎을 두드릴 수 있어요."],
+    ["What’s your favorite way to enjoy music?", "I like dancing because I can move my whole body.", "저는 온몸을 움직일 수 있어서 춤추는 게 좋아요. 내 생각에 맞게 바꿔 말해도 돼요."]
+  ]
+}
